@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أعمال رحاب موشن</title>
+<meta name="claude:search" content="معرض أعمال لمصممة فيديو وموشن جرافيك باللغة العربية. يعرض فيديوهات طولية بمقاس الجوال تعمل داخل إطارات هواتف، ويمكن تشغيل الصوت لكل عمل، وفي آخره قسم للتواصل عبر واتساب وتيك توك. يشبه البورتفوليو أو صفحة الأعمال، بخلفية بيضاء وكتلة سوداء ولمسة برتقالية.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;700&family=IBM+Plex+Sans+Arabic:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a creator's showreel, confident and clean
+   IDEA a screening wall: vertical works playing side by side in phone frames, like a reel on a shelf
+   PICTURE the three phones themselves, live and looping, filling the first screen under the name
+   COLOUR white ground, near-black stage band, vermilion for the one thing to press
+   TYPE Alexandria for names and titles, IBM Plex Sans Arabic for text
+   LAYOUT laptop: name across the top, three phones in a row on the dark stage; phone: name, then a sideways snapping reel */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0f0f0f);--ink:light-dark(#121212,#f1efeb);--mute:light-dark(#5d5d5d,#a9a6a0);--stage:light-dark(#141414,#1b1b1b);--line:light-dark(#e4e2de,#2c2c2c);--acc:#ff4a1c;--card:light-dark(#f6f5f2,#171717)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:24px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Alexandria,"IBM Plex Sans Arabic",sans-serif;margin:0;line-height:1.2;text-wrap:balance}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+header .wrap{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center}
+.me{width:clamp(150px,16vw,210px);height:auto;aspect-ratio:1;border-radius:50%;object-fit:cover;display:block;box-shadow:0 0 0 6px var(--bg),0 0 0 8px var(--acc)}
+h1{font-size:clamp(40px,6vw,72px);font-weight:700;letter-spacing:-.01em}
+.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);margin:14px 0 0;max-width:34em}
+.count{display:flex;gap:28px;text-align:center}
+.count b{display:block;font:700 clamp(30px,3.4vw,44px)/1 Alexandria,sans-serif}
+.count span{font-size:14px;color:var(--mute)}
+.stage{background:var(--stage);color:#f1efeb}
+.reel{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(18px,3vw,44px)}
+.work{display:flex;flex-direction:column;gap:16px}
+.phone{position:relative;aspect-ratio:9/19.2;border-radius:38px;background:#000;padding:10px;box-shadow:0 0 0 1.5px #3a3a3a,0 30px 60px -30px rgba(0,0,0,.8)}
+.phone::before{content:"";position:absolute;top:16px;left:50%;width:24%;height:16px;margin-left:-12%;border-radius:12px;background:#000;z-index:2}
+.phone video{width:100%;height:100%;object-fit:cover;border-radius:29px;display:block;background:#222}
+.snd{position:absolute;bottom:22px;left:22px;z-index:3;height:44px;padding:0 16px;border:0;border-radius:22px;font:500 15px "IBM Plex Sans Arabic",sans-serif;color:#fff;background:rgba(20,20,20,.72);backdrop-filter:blur(6px);cursor:pointer;display:flex;align-items:center;gap:8px}
+.snd[aria-pressed=true]{background:var(--acc)}
+.snd:focus-visible,.nav button:focus-visible,a:focus-visible{outline:3px solid var(--acc);outline-offset:3px}
+.snd svg{width:18px;height:18px}
+.kind{font-size:14px;color:#ff8a6b;font-weight:500}
+.work h3{font-size:clamp(22px,2vw,26px);font-weight:700;margin-top:2px}
+.work p{margin:6px 0 0;color:#c9c6c0;font-size:16px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;padding:0;list-style:none}
+.tags li{font-size:13px;border:1px solid #3a3a3a;border-radius:20px;padding:3px 12px;color:#d9d6d0}
+.nav{display:none}
+.svc{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:clamp(24px,4vw,64px)}
+.svc h2{font-size:clamp(30px,3.4vw,44px)}
+.svc .intro{color:var(--mute);margin:12px 0 0}
+.list{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px}
+.item svg{width:40px;height:40px;color:var(--acc)}
+.item h3{font-size:19px;margin:14px 0 6px}
+.item p{margin:0;color:var(--mute);font-size:15.5px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;padding:0;list-style:none}
+.tools li{font-size:14px;padding:6px 14px;border-radius:20px;background:var(--card);border:1px solid var(--line)}
+footer{border-top:1px solid var(--line)}
+.cta{display:flex;gap:12px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 22px;border-radius:24px;background:var(--acc);color:#fff;text-decoration:none;font-weight:500;border:1.5px solid var(--acc)}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
+.btn:hover{filter:brightness(1.08)}
+.contact{background:var(--acc);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:center}
+.contact h2{font-size:clamp(30px,3.6vw,46px)}
+.contact p{margin:12px 0 0;font-size:18px;opacity:.92}
+.ways{display:grid;gap:12px}
+.way{display:flex;justify-content:space-between;align-items:center;gap:16px;background:rgba(0,0,0,.16);border-radius:18px;padding:16px 20px;color:#fff;text-decoration:none;min-height:64px}
+.way:hover{background:rgba(0,0,0,.26)}
+.way span{font-size:15px;opacity:.85}
+.way b{font:700 clamp(18px,2vw,22px) Alexandria,sans-serif;white-space:nowrap;direction:ltr;unicode-bidi:isolate}
+.contact a:focus-visible{outline-color:#fff}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px;align-items:center}
+footer b{font-family:Alexandria,sans-serif;font-size:20px}
+footer span{color:var(--mute);font-size:15px}
+@media(max-width:1100px){.reel{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:48px}}
+@media(max-width:900px){.list{grid-template-columns:minmax(0,1fr)}.svc{grid-template-columns:minmax(0,1fr)}.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){
+header .wrap{grid-template-columns:minmax(0,1fr)}
+.me{width:140px}
+.count{justify-content:flex-start}
+.reel{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:16px;padding-bottom:6px;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.work{flex:0 0 78%;scroll-snap-align:center}
+.cta{flex-wrap:wrap}
+.nav{display:flex;gap:12px;justify-content:center;margin-top:20px}
+.nav button{width:48px;height:48px;border-radius:50%;border:1px solid #3a3a3a;background:transparent;color:#f1efeb;cursor:pointer;font-size:20px}
+}
+@media(prefers-reduced-motion:reduce){.reel{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<header class="band">
+  <div class="wrap">
+    <img class="me" src="media/avatar.jpg" alt="صورة رحاب موشن" width="210" height="210">
+    <div>
+      <h1>رحاب موشن</h1>
+      <p class="lead">أصمّم فيديوهات موشن جرافيك ومحتوى مرئياً بمقاس الجوال، من منيو المطاعم والإعلانات إلى العروض التفاعلية، بهوية كل جهة وتفاصيلها.</p>
+      <div class="cta">
+        <a class="btn" href="https://wa.me/966536921249">تواصل عبر واتساب</a>
+        <a class="btn ghost" href="https://www.tiktok.com/@rehab.ai">تيك توك</a>
+      </div>
+    </div>
+    <div class="count" aria-label="ملخص الأعمال">
+      <div><b id="nWorks">4</b><span>أعمال مختارة</span></div>
+      <div><b>9:16</b><span>جاهزة للجوال</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="band stage" aria-label="الأعمال">
+    <div class="wrap">
+      <div class="reel" id="reel"></div>
+      <div class="nav" aria-label="التنقل بين الأعمال">
+        <button type="button" id="prev" aria-label="العمل السابق">→</button>
+        <button type="button" id="next" aria-label="العمل التالي">←</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="wrap svc">
+      <div>
+        <h2>ماذا أقدّم</h2>
+        <p class="intro">كل عمل يبدأ من هوية الجهة: ألوانها وخطوطها وعناصر شعارها، ثم يتحول إلى حركة تخدم الرسالة.</p>
+        <ul class="tools" aria-label="الأدوات">
+          <li>Remotion</li><li>موشن جرافيك</li><li>مونتاج</li><li>تصميم تفاعلي</li>
+        </ul>
+      </div>
+      <div class="list">
+        <div class="item">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="10" y="4" width="20" height="32" rx="4"/><path d="M16 14h8M16 20h8M16 26h5"/></svg>
+          <h3>منيو متحرك</h3>
+          <p>منيو للمطاعم والكوفيهات بأصنافها وأسعارها، جاهز للستوري والريلز وشاشات الفرع.</p>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 16v8l6 1 4 9h4l-2-8 16 5V9L12 15z"/></svg>
+          <h3>إعلانات قصيرة</h3>
+          <p>فيديوهات تعريفية بالمشاريع والمنصات والفعاليات، مبنية لتشد الانتباه من الثانية الأولى.</p>
+        </div>
+        <div class="item">
+          <svg viewBox="0 0 40 40" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="7" width="32" height="21" rx="3"/><path d="M14 34h12M20 28v6M17 13l7 4.5-7 4.5z"/></svg>
+          <h3>محتوى دوري</h3>
+          <p>محتوى مرئي منتظم لحساباتكم، من فكرة القصة إلى الفيديو النهائي الجاهز للنشر.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="band contact" id="contact">
+    <div class="wrap">
+      <div>
+        <h2>عندك مشروع؟ خلّنا نحوّله لفيديو</h2>
+        <p>منيو، إعلان، أو محتوى دوري لحسابك. شاركني فكرتك وأرجع لك بتصوّر مبدئي.</p>
+      </div>
+      <div class="ways">
+        <a class="way" href="https://wa.me/966536921249"><span>واتساب</span><b>053 692 1249</b></a>
+        <a class="way" href="tel:+966536921249"><span>اتصال</span><b>053 692 1249</b></a>
+        <a class="way" href="https://www.tiktok.com/@rehab.ai"><span>تيك توك</span><b>@rehab.ai</b></a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="band">
+  <div class="wrap">
+    <b>رحاب موشن</b>
+    <span>تصميم موشن جرافيك ومحتوى مرئي · تيك توك <bdi>@rehab.ai</bdi></span>
+  </div>
+</footer>
+
+<script>
+{
+const works=[
+  {id:'lapiuma',kind:'مطعم وكوفي',title:'منيو فطور لابيوما',text:'منيو متحرك بهوية المطعم: قطرة حبر من ريشة الشعار تنقلك بين الأصناف، ونص دائري يعرّف بمكونات كل طبق.',tags:['موشن جرافيك','منيو','Remotion'],sound:false},
+  {id:'exhibition',kind:'منصة تعليمية',title:'معرض متمكنة رقمياً',text:'إعلان لمعرض رقمي تفاعلي يجمع أعمال المعلمات والطالبات: جناح لكل مادة وقاعة لكل معلمة، ويعمل على الجوال والآيباد والكمبيوتر.',tags:['إعلان','معرض تفاعلي'],sound:true},
+  {id:'athlo',kind:'نادي رياضي',title:'إعلان نادي أثلو',text:'إعلان ترويجي لنادي أثلو في الخبر بإيقاع سريع وهوية النادي الحمراء: الصالة والأجهزة والملاعب، وكل احتياجاتك الرياضية في مكان واحد.',tags:['إعلان','موشن جرافيك','مونتاج'],sound:true},
+  {id:'sure',kind:'مقهى',title:'تعريف كوفي شور',text:'فيديو تعريفي بهوية مقهى شور الفاخرة وألوانها البنية: فلسفة الاسم والمكان والقهوة، في مشاهد هادئة تختم بعبارة «ليست مجرد قهوة».',tags:['هوية بصرية','فيديو تعريفي','موشن جرافيك'],sound:true}
+];
+const on='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a8 8 0 0 1 0 11"/></svg>';
+const off='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M17 9l5 6M22 9l-5 6"/></svg>';
+const reel=document.getElementById('reel');
+reel.innerHTML=works.map(w=>`
+  <article class="work" id="w-${w.id}">
+    <div class="phone">
+      <video src="media/${w.id}.mp4" poster="media/${w.id}.jpg" muted loop playsinline autoplay preload="metadata" aria-label="${w.title}"></video>
+      ${w.sound?`<button type="button" class="snd" aria-pressed="false" data-id="${w.id}">${off}<span>الصوت</span></button>`:''}
+    </div>
+    <div>
+      <div class="kind">${w.kind}</div>
+      <h3>${w.title}</h3>
+      <p>${w.text}</p>
+      <ul class="tags">${w.tags.map(t=>`<li>${t}</li>`).join('')}</ul>
+    </div>
+  </article>`).join('');
+document.getElementById('nWorks').textContent=works.length;
+
+const vids=[...reel.querySelectorAll('video')];
+const btns=[...reel.querySelectorAll('.snd')];
+const setBtn=(b,v)=>{b.setAttribute('aria-pressed',v?'true':'false');b.innerHTML=(v?on:off)+'<span>'+(v?'كتم':'الصوت')+'</span>';};
+btns.forEach(b=>b.addEventListener('click',()=>{
+  const v=b.closest('.phone').querySelector('video');
+  const turnOn=v.muted;
+  vids.forEach(x=>{x.muted=true;});
+  btns.forEach(x=>setBtn(x,false));
+  if(turnOn){v.muted=false;v.currentTime=0;v.play().catch(()=>{});setBtn(b,true);}
+}));
+
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  const v=e.target;
+  if(e.isIntersecting&&!reduce){v.play().catch(()=>{});}else if(!e.isIntersecting){v.pause();}
+}),{threshold:.35});
+vids.forEach(v=>{if(reduce){v.removeAttribute('autoplay');v.pause();}io.observe(v);});
+
+const cards=[...reel.children];
+const current=()=>{const r=reel.getBoundingClientRect();let best=0,d=1e9;cards.forEach((c,i)=>{const b=c.getBoundingClientRect();const x=Math.abs((b.left+b.width/2)-(r.left+r.width/2));if(x<d){d=x;best=i;}});return best;};
+const go=s=>{const i=Math.max(0,Math.min(cards.length-1,current()+s));cards[i].scrollIntoView({behavior:reduce?'auto':'smooth',block:'nearest',inline:'center'});};
+document.getElementById('next').addEventListener('click',()=>go(1));
+document.getElementById('prev').addEventListener('click',()=>go(-1));
+document.addEventListener('keydown',e=>{if(e.key==='ArrowLeft')go(1);if(e.key==='ArrowRight')go(-1);});
+}
+</script>
+</body>
+</html>
